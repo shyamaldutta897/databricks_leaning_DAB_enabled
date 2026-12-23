@@ -4146,6 +4146,339 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/ds_adls_parameterized_dynamic')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/CoffeeShopCDC')]",
+			"type": "Microsoft.DataFactory/factories/adfcdcs",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"SourceConnectionsInfo": [
+					{
+						"SourceEntities": [
+							{
+								"name": "all_data.CoffeeShops",
+								"properties": {
+									"schema": [
+										{
+											"name": "shop_id",
+											"dataType": "integer"
+										},
+										{
+											"name": "name",
+											"dataType": "string"
+										},
+										{
+											"name": "city",
+											"dataType": "string"
+										},
+										{
+											"name": "rating",
+											"dataType": "decimal(3,1)"
+										},
+										{
+											"name": "seating_capacity",
+											"dataType": "integer"
+										},
+										{
+											"name": "last_modified",
+											"dataType": "timestamp"
+										}
+									],
+									"dslConnectorProperties": [
+										{
+											"name": "schemaName",
+											"value": "all_data"
+										},
+										{
+											"name": "tableName",
+											"value": "CoffeeShops"
+										},
+										{
+											"name": "enableNativeCdc",
+											"value": true
+										},
+										{
+											"name": "netChanges",
+											"value": true
+										},
+										{
+											"name": "allowSchemaDrift",
+											"value": false
+										},
+										{
+											"name": "inferDriftedColumnTypes",
+											"value": false
+										}
+									]
+								}
+							}
+						],
+						"Connection": {
+							"linkedService": {
+								"referenceName": "LS_AzureSQL",
+								"type": "LinkedServiceReference"
+							},
+							"linkedServiceType": "AzureSqlDatabase",
+							"type": "linkedservicetype",
+							"isInlineDataset": true,
+							"commonDslConnectorProperties": [
+								{
+									"name": "allowSchemaDrift",
+									"value": true
+								},
+								{
+									"name": "inferDriftedColumnTypes",
+									"value": true
+								},
+								{
+									"name": "format",
+									"value": "table"
+								},
+								{
+									"name": "store",
+									"value": "sqlserver"
+								},
+								{
+									"name": "skipInitialLoad",
+									"value": true
+								}
+							]
+						}
+					}
+				],
+				"TargetConnectionsInfo": [
+					{
+						"TargetEntities": [
+							{
+								"name": "tt_project.coffee_shop_cdc_enabled",
+								"properties": {
+									"schema": [
+										{
+											"name": "shop_id",
+											"dataType": "integer"
+										},
+										{
+											"name": "name",
+											"dataType": "string"
+										},
+										{
+											"name": "city",
+											"dataType": "string"
+										},
+										{
+											"name": "rating",
+											"dataType": "decimal(18,0)"
+										},
+										{
+											"name": "seats",
+											"dataType": "integer"
+										},
+										{
+											"name": "ingestion",
+											"dataType": "timestamp"
+										}
+									],
+									"dslConnectorProperties": [
+										{
+											"name": "schemaName",
+											"value": "tt_project"
+										},
+										{
+											"name": "tableName",
+											"value": "coffee_shop_cdc_enabled"
+										},
+										{
+											"name": "deletable",
+											"value": true
+										},
+										{
+											"name": "updateable",
+											"value": true
+										},
+										{
+											"name": "upsertable",
+											"value": true
+										},
+										{
+											"name": "defaultToUpsert",
+											"value": true
+										},
+										{
+											"name": "allowSchemaDrift",
+											"value": false
+										},
+										{
+											"name": "inferDriftedColumnTypes",
+											"value": false
+										},
+										{
+											"name": "keys",
+											"value": [
+												"shop_id"
+											]
+										}
+									]
+								}
+							}
+						],
+						"Connection": {
+							"linkedService": {
+								"referenceName": "LS_AzureSQL",
+								"type": "LinkedServiceReference"
+							},
+							"linkedServiceType": "AzureSqlDatabase",
+							"type": "linkedservicetype",
+							"isInlineDataset": true,
+							"commonDslConnectorProperties": [
+								{
+									"name": "allowSchemaDrift",
+									"value": true
+								},
+								{
+									"name": "inferDriftedColumnTypes",
+									"value": true
+								},
+								{
+									"name": "format",
+									"value": "table"
+								},
+								{
+									"name": "store",
+									"value": "sqlserver"
+								},
+								{
+									"name": "deletable",
+									"value": false
+								},
+								{
+									"name": "insertable",
+									"value": true
+								},
+								{
+									"name": "updateable",
+									"value": false
+								},
+								{
+									"name": "upsertable",
+									"value": false
+								},
+								{
+									"name": "skipDuplicateMapInputs",
+									"value": true
+								},
+								{
+									"name": "skipDuplicateMapOutputs",
+									"value": true
+								}
+							]
+						},
+						"DataMapperMappings": [
+							{
+								"targetEntityName": "tt_project.coffee_shop_cdc_enabled",
+								"sourceEntityName": "all_data.CoffeeShops",
+								"sourceConnectionReference": {
+									"connectionName": "LS_AzureSQL",
+									"type": "linkedservicetype"
+								},
+								"attributeMappingInfo": {
+									"attributeMappings": [
+										{
+											"name": "city",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "city",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "ingestion",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "last_modified",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "name",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "name",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "rating",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "rating",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "seats",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "seating_capacity",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "shop_id",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "shop_id",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										}
+									]
+								}
+							}
+						],
+						"Relationships": []
+					}
+				],
+				"Policy": {
+					"recurrence": {
+						"frequency": "Minute",
+						"interval": 1
+					},
+					"mode": "Microbatch"
+				},
+				"allowVNetOverride": false
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_AzureSQL')]"
+			]
 		}
 	]
 }

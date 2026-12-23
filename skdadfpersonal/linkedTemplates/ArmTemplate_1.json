@@ -530,6 +530,337 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/CoffeeShopCDC')]",
+			"type": "Microsoft.DataFactory/factories/adfcdcs",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"SourceConnectionsInfo": [
+					{
+						"SourceEntities": [
+							{
+								"name": "all_data.CoffeeShops",
+								"properties": {
+									"schema": [
+										{
+											"name": "shop_id",
+											"dataType": "integer"
+										},
+										{
+											"name": "name",
+											"dataType": "string"
+										},
+										{
+											"name": "city",
+											"dataType": "string"
+										},
+										{
+											"name": "rating",
+											"dataType": "decimal(3,1)"
+										},
+										{
+											"name": "seating_capacity",
+											"dataType": "integer"
+										},
+										{
+											"name": "last_modified",
+											"dataType": "timestamp"
+										}
+									],
+									"dslConnectorProperties": [
+										{
+											"name": "schemaName",
+											"value": "all_data"
+										},
+										{
+											"name": "tableName",
+											"value": "CoffeeShops"
+										},
+										{
+											"name": "enableNativeCdc",
+											"value": true
+										},
+										{
+											"name": "netChanges",
+											"value": true
+										},
+										{
+											"name": "allowSchemaDrift",
+											"value": false
+										},
+										{
+											"name": "inferDriftedColumnTypes",
+											"value": false
+										}
+									]
+								}
+							}
+						],
+						"Connection": {
+							"linkedService": {
+								"referenceName": "LS_AzureSQL",
+								"type": "LinkedServiceReference"
+							},
+							"linkedServiceType": "AzureSqlDatabase",
+							"type": "linkedservicetype",
+							"isInlineDataset": true,
+							"commonDslConnectorProperties": [
+								{
+									"name": "allowSchemaDrift",
+									"value": true
+								},
+								{
+									"name": "inferDriftedColumnTypes",
+									"value": true
+								},
+								{
+									"name": "format",
+									"value": "table"
+								},
+								{
+									"name": "store",
+									"value": "sqlserver"
+								},
+								{
+									"name": "skipInitialLoad",
+									"value": true
+								}
+							]
+						}
+					}
+				],
+				"TargetConnectionsInfo": [
+					{
+						"TargetEntities": [
+							{
+								"name": "tt_project.coffee_shop_cdc_enabled",
+								"properties": {
+									"schema": [
+										{
+											"name": "shop_id",
+											"dataType": "integer"
+										},
+										{
+											"name": "name",
+											"dataType": "string"
+										},
+										{
+											"name": "city",
+											"dataType": "string"
+										},
+										{
+											"name": "rating",
+											"dataType": "decimal(18,0)"
+										},
+										{
+											"name": "seats",
+											"dataType": "integer"
+										},
+										{
+											"name": "ingestion",
+											"dataType": "timestamp"
+										}
+									],
+									"dslConnectorProperties": [
+										{
+											"name": "schemaName",
+											"value": "tt_project"
+										},
+										{
+											"name": "tableName",
+											"value": "coffee_shop_cdc_enabled"
+										},
+										{
+											"name": "deletable",
+											"value": true
+										},
+										{
+											"name": "updateable",
+											"value": true
+										},
+										{
+											"name": "upsertable",
+											"value": true
+										},
+										{
+											"name": "defaultToUpsert",
+											"value": true
+										},
+										{
+											"name": "allowSchemaDrift",
+											"value": false
+										},
+										{
+											"name": "inferDriftedColumnTypes",
+											"value": false
+										},
+										{
+											"name": "keys",
+											"value": [
+												"shop_id"
+											]
+										}
+									]
+								}
+							}
+						],
+						"Connection": {
+							"linkedService": {
+								"referenceName": "LS_AzureSQL",
+								"type": "LinkedServiceReference"
+							},
+							"linkedServiceType": "AzureSqlDatabase",
+							"type": "linkedservicetype",
+							"isInlineDataset": true,
+							"commonDslConnectorProperties": [
+								{
+									"name": "allowSchemaDrift",
+									"value": true
+								},
+								{
+									"name": "inferDriftedColumnTypes",
+									"value": true
+								},
+								{
+									"name": "format",
+									"value": "table"
+								},
+								{
+									"name": "store",
+									"value": "sqlserver"
+								},
+								{
+									"name": "deletable",
+									"value": false
+								},
+								{
+									"name": "insertable",
+									"value": true
+								},
+								{
+									"name": "updateable",
+									"value": false
+								},
+								{
+									"name": "upsertable",
+									"value": false
+								},
+								{
+									"name": "skipDuplicateMapInputs",
+									"value": true
+								},
+								{
+									"name": "skipDuplicateMapOutputs",
+									"value": true
+								}
+							]
+						},
+						"DataMapperMappings": [
+							{
+								"targetEntityName": "tt_project.coffee_shop_cdc_enabled",
+								"sourceEntityName": "all_data.CoffeeShops",
+								"sourceConnectionReference": {
+									"connectionName": "LS_AzureSQL",
+									"type": "linkedservicetype"
+								},
+								"attributeMappingInfo": {
+									"attributeMappings": [
+										{
+											"name": "city",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "city",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "ingestion",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "last_modified",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "name",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "name",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "rating",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "rating",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "seats",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "seating_capacity",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										},
+										{
+											"name": "shop_id",
+											"type": "Direct",
+											"functionName": "",
+											"attributeReference": {
+												"name": "shop_id",
+												"entity": "all_data.CoffeeShops",
+												"entityConnectionReference": {
+													"connectionName": "LS_AzureSQL",
+													"type": "linkedservicetype"
+												}
+											}
+										}
+									]
+								}
+							}
+						],
+						"Relationships": []
+					}
+				],
+				"Policy": {
+					"recurrence": {
+						"frequency": "Minute",
+						"interval": 1
+					},
+					"mode": "Microbatch"
+				},
+				"allowVNetOverride": false
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/11_dynamic_copy_with_mapping_fields')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
@@ -1803,166 +2134,6 @@
 					},
 					"folder_name": {
 						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "Interview_practice"
-				},
-				"annotations": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/5_get_count_of_files_and_names_of_files_in_a_folder')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"description": "Wy set variable is not used here - because it can hold only one value at a time. So when we try to get the overall count out - we'll get the last holding file names character count, since it will be of type string. But at the same time append variable holds an array and when we say length(var) it will give the array length and not last holding string length.",
-				"activities": [
-					{
-						"name": "Get all files from the specified folder",
-						"type": "GetMetadata",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"dataset": {
-								"referenceName": "ds_adls_only_folder_param",
-								"type": "DatasetReference",
-								"parameters": {
-									"file_system": {
-										"value": "@pipeline().parameters.file_system",
-										"type": "Expression"
-									},
-									"folder_path": {
-										"value": "@pipeline().parameters.folder_name",
-										"type": "Expression"
-									}
-								}
-							},
-							"fieldList": [
-								"childItems"
-							],
-							"storeSettings": {
-								"type": "AzureBlobFSReadSettings",
-								"recursive": true,
-								"enablePartitionDiscovery": false
-							},
-							"formatSettings": {
-								"type": "DelimitedTextReadSettings"
-							}
-						}
-					},
-					{
-						"name": "Get the list of file names from a folder",
-						"type": "ForEach",
-						"dependsOn": [
-							{
-								"activity": "Get all files from the specified folder",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"userProperties": [],
-						"typeProperties": {
-							"items": {
-								"value": "@activity('Get all files from the specified folder').output.childItems",
-								"type": "Expression"
-							},
-							"activities": [
-								{
-									"name": "Append variable1",
-									"type": "AppendVariable",
-									"dependsOn": [],
-									"userProperties": [],
-									"typeProperties": {
-										"variableName": "file_names",
-										"value": {
-											"value": "@item().name",
-											"type": "Expression"
-										}
-									}
-								}
-							]
-						}
-					},
-					{
-						"name": "Get the file count as output",
-						"type": "SetVariable",
-						"dependsOn": [
-							{
-								"activity": "Get the list of file names from a folder",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "file_name_count",
-							"value": {
-								"value": "@length(variables('file_names'))",
-								"type": "Expression"
-							}
-						}
-					},
-					{
-						"name": "Bring the inside array and store in it as array",
-						"description": "The datatype chosen is array, but if we want we can choose the datatype as string and then all the file names will be joined together and converted to a string, separated by commas.",
-						"type": "SetVariable",
-						"dependsOn": [
-							{
-								"activity": "Get the list of file names from a folder",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "file_list",
-							"value": {
-								"value": "@array(variables('file_names'))",
-								"type": "Expression"
-							}
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"parameters": {
-					"file_system": {
-						"type": "string"
-					},
-					"folder_name": {
-						"type": "string"
-					}
-				},
-				"variables": {
-					"file_names": {
-						"type": "Array"
-					},
-					"file_name_count": {
-						"type": "Integer"
-					},
-					"file_list": {
-						"type": "Array"
 					}
 				},
 				"folder": {
